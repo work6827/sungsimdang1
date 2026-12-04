@@ -18,8 +18,8 @@ export function transition(state:State,a:Action):{state:State;message:string}{
  const s:State=structuredClone(state);sweep(s);
  const fail=(message:string)=>({state:s,message});let message='Updated.';
  if(a.type==='surge'){
-  const fresh=initialState();fresh.now=Date.parse('2024-12-11T10:20:00+09:00');fresh.scenario='holiday';fresh.inventory=seedInventory(fresh.now);
-  // Seven units at 10.976 units/hour gives approximately 39 minutes to depletion.
+  const fresh=initialState();fresh.now=Date.parse('2024-12-14T10:20:00+09:00');fresh.scenario='holiday';fresh.inventory=seedInventory(fresh.now);
+  // Saturday demand depletes the seven units in about 39 minutes.
   fresh.inventory[stockKey('soboro',0)]={count:7,visible:7,backroom:0,at:fresh.now};
   return {state:fresh,message:'Saturday Demand Surge loaded at 10:20 KST. Review the Soboro shelf, then approve production.'};
  }
