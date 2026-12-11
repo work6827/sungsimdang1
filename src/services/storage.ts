@@ -1,9 +1,9 @@
 import {initialState,State} from './reservations';
-const KEY='sungsimdang-passport-v3';
+const KEY='sungsimdang-passport-v4';
 export function loadState():State{
  try{
   const raw=localStorage.getItem(KEY);if(!raw)return initialState();const s=JSON.parse(raw),seed=initialState();
-  if(s.version!==3||!s.inventory||!['inventoryUpdates','acknowledgments','passes','waitlist','stamps','donations','events'].every(k=>Array.isArray(s[k]))||!Number.isFinite(s.now)||!Number.isFinite(s.sequence)||!['alex','mina','joon'].includes(s.profile)||!['normal','holiday','rain','ktx'].includes(s.scenario))return seed;
+  if(s.version!==4||!s.inventory||!['inventoryUpdates','acknowledgments','passes','waitlist','stamps','donations','events'].every(k=>Array.isArray(s[k]))||!Number.isFinite(s.now)||!Number.isFinite(s.sequence)||!['alex','mina','joon'].includes(s.profile)||!['normal','holiday','rain','ktx'].includes(s.scenario))return seed;
   if(!Object.keys(seed.inventory).every(k=>{const r=s.inventory[k];return r&&['count','visible','backroom','at'].every(f=>Number.isFinite(r[f])&&r[f]>=0)}))return seed;
   // Migrate existing v3 reservations and passports without resetting their records.
   s.tasks=Array.isArray(s.tasks)?s.tasks:[];
