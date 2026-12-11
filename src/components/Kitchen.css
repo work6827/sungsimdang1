@@ -20,12 +20,11 @@
 .kds-col-head span{margin-left:auto;min-width:22px;padding:2px 7px;border-radius:99px;background:#ffffff1a;text-align:center;font-variant-numeric:tabular-nums}
 .kds-in-production .kds-col-head{color:#ffb45c}
 .kds-received-by-store .kds-col-head{color:#7ee2a8}
-.kds-ticket{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;background:#fffcf6;box-shadow:0 2px 0 #0003;animation:kds-in .3s ease-out}
+.kds-ticket{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;background:#fffcf6;box-shadow:0 2px 0 #0003}
 .kds-in-production .kds-ticket{box-shadow:0 0 0 2px #ffb45c,0 2px 0 #0003}
 .kds-ticket-head{display:flex;justify-content:space-between;gap:6px;font-size:.7rem;color:var(--muted)}
 .kds-ticket-head code{font-weight:700;color:var(--ink)}
 .kds-ticket-body{display:flex;gap:9px;align-items:center}
-.kds-ticket-body img{width:46px;height:46px;flex-shrink:0;border-radius:8px;object-fit:cover}
 .kds-ticket-body b{display:block;font-size:.88rem;line-height:1.25}
 .kds-qty{font:800 1.05rem/1.2 ui-monospace,Menlo,monospace;color:#A87345}
 .kds-ticket-body small{display:block;color:var(--muted);font-size:.74rem}
@@ -33,7 +32,13 @@
 .kds-time span{margin-left:auto;color:var(--muted)}
 .kds-reason{margin:0;font-size:.72rem;line-height:1.4;color:var(--muted)}
 .kds-ticket button{min-height:36px;font-size:.8rem}
-.kds-empty{margin:auto;color:#ffffff40}
-@keyframes kds-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes kds-glow{50%{filter:brightness(1.25)}}
 @media(max-width:1000px){.kds-plan{grid-template-columns:1fr}}
+
+.kds-stage-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  object-fit: cover;
+  border-radius: 8px;
+}

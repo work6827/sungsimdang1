@@ -8,7 +8,7 @@ export function demandBetween(p:Product,store:number,from:number,to:number,scena
 export function allocated(s:State,p:string,store:number){return s.passes.filter(r=>r.product===p&&r.store===store&&r.status==='active').length;}
 export function grossStock(s:State,p:Product,store:number,at=s.now){const r=s.inventory[stockKey(p.id,store)];return Math.max(allocated(s,p.id,store),r.count-demandBetween(p,store,r.at,Math.max(r.at,at),s.scenario));}
 export function forecast(p:Product,store:number,at:number,scenario:Scenario,state?:State){
- const fallbackAt=Date.parse('2024-12-04T10:00:00+09:00');const r=state?.inventory[stockKey(p.id,store)]??{count:p.stock[store],at:fallbackAt};
+ const fallbackAt=Date.parse('2026-12-11T10:00:00+09:00');const r=state?.inventory[stockKey(p.id,store)]??{count:p.stock[store],at:fallbackAt};
  const reserved=state?allocated(state,p.id,store):0,start=r.at,free=Math.max(0,r.count-reserved),used=demandBetween(p,store,start,Math.max(start,at),scenario),remaining=Math.max(0,free-used);
  const demand=demandBetween(p,store,at,at+2*3600000,scenario);const odds=remaining<1?0:Math.min(98,Math.round(remaining/Math.max(1,demand*1.4)*95));
  let soldOut:number|null=null;if(free<1)soldOut=start;else{let left=free;for(let t=start;t<start+3*86400000;t+=MINUTE){left-=velocity(p,store,t,scenario)/60;if(left<=0){soldOut=t+MINUTE;break;}}}

@@ -6,7 +6,7 @@ export type Pass={id:string;token:string;profile:string;product:string;store:num
 export type Wait={id:string;profile:string;product:string;store:number;start:number;status:'waiting'|'assigned'|'canceled'};
 export type Stamp={id:string;pass:string;profile:string;store:number;at:number};
 export type State={version:3;tasks:KitchenTask[];tenantStock:Record<string,number>;inventory:Inventory;inventoryUpdates:{product:string;store:number;visible:number;backroom:number;at:number}[];acknowledgments:string[];now:number;profile:string;scenario:Scenario;sequence:number;passes:Pass[];waitlist:Wait[];stamps:Stamp[];donations:{pass:string;amount:number;at:number}[];events:string[]};
-export const initialState=():State=>({version:3,tasks:[],tenantStock:{'wanchai:tart':36,'soho:tart':24,'wanchai:croissant':28,'soho:croissant':18},inventory:seedInventory(Date.parse('2024-12-04T10:00:00+09:00')),inventoryUpdates:[],acknowledgments:[],now:Date.parse('2024-12-04T10:00:00+09:00'),profile:'alex',scenario:'normal',sequence:1000,passes:[],waitlist:[],stamps:[],donations:[],events:[]});
+export const initialState=():State=>({version:3,tasks:[],tenantStock:{'wanchai:tart':36,'soho:tart':24,'wanchai:croissant':28,'soho:croissant':18},inventory:seedInventory(Date.parse('2026-12-11T10:00:00+09:00')),inventoryUpdates:[],acknowledgments:[],now:Date.parse('2026-12-11T10:00:00+09:00'),profile:'alex',scenario:'normal',sequence:1000,passes:[],waitlist:[],stamps:[],donations:[],events:[]});
 export type Action={type:'reserve'|'join';product:string;store:number;start:number}|{type:'cancel'|'expire';id:string}|{type:'transfer';id:string;recipient:string}|{type:'pickup';id:string;token:string;code:string}|{type:'advance';minutes:number}|{type:'profile';id:string}|{type:'scenario';scenario:Scenario}|{type:'leave';id:string}|{type:'reset'}|{type:'inventory';product:string;store:number;visible:number;backroom:number}|{type:'acknowledge';key:string}|{type:'recommend';product:string;store:number}|{type:'task';id:string;status:KitchenTask['status']}|{type:'surge'}|{type:'tenant-stock';key:string;count:number}|{type:'peak-scenario'};
 const duplicate=(s:State,profile:string,product:string)=>s.passes.some(p=>p.profile===profile&&p.product===product&&p.status==='active');
 const occupied=(s:State,product:string,store:number,start:number)=>s.passes.some(p=>p.product===product&&p.store===store&&['active','picked-up'].includes(p.status)&&p.start<start+1800000&&p.end>start);
@@ -18,18 +18,18 @@ export function transition(state:State,a:Action):{state:State;message:string}{
  const s:State=structuredClone(state);sweep(s);
  const fail=(message:string)=>({state:s,message});let message='Updated.';
  if(a.type==='surge'){
-  const fresh=initialState();fresh.now=Date.parse('2024-12-14T10:20:00+09:00');fresh.scenario='holiday';fresh.inventory=seedInventory(fresh.now);
+  const fresh=initialState();fresh.now=Date.parse('2026-12-14T10:20:00+09:00');fresh.scenario='holiday';fresh.inventory=seedInventory(fresh.now);
   // Saturday demand depletes the seven units in about 39 minutes.
   fresh.inventory[stockKey('soboro',0)]={count:7,visible:7,backroom:0,at:fresh.now};
   return {state:fresh,message:'Saturday Demand Surge loaded at 10:20 KST. Review the Soboro shelf, then approve production.'};
  }
  if(a.type==='peak-scenario'){
-  const fresh=initialState();fresh.now=Date.parse('2024-12-11T13:30:00+09:00');fresh.scenario='holiday';fresh.inventory=seedInventory(fresh.now);
+  const fresh=initialState();fresh.now=Date.parse('2026-12-11T13:30:00+09:00');fresh.scenario='holiday';fresh.inventory=seedInventory(fresh.now);
   // Set Strawberry Siru to low stock (5 units = ~18% availability at peak demand)
   fresh.inventory[stockKey('strawberry',0)]={count:5,visible:5,backroom:0,at:fresh.now};
   // Create some active passes to show waitlist
   fresh.sequence=1000;
-  issue(fresh,'mina','strawberry',0,Date.parse('2024-12-11T14:00:00+09:00'));
+  issue(fresh,'mina','strawberry',0,Date.parse('2026-12-11T14:00:00+09:00'));
   return {state:fresh,message:'Holiday Peak scenario loaded: Strawberry Siru at 18% availability. Waitlist will activate when slots fill.'};
  }
  if(a.type==='tenant-stock'){
